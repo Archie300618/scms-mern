@@ -1,0 +1,16 @@
+{
+  "info": { "name": "SCMS API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    { "name": "Signup", "request": { "method": "POST", "url": "{{baseUrl}}/auth/signup", "header":[{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw":"{\"name\":\"Admin\",\"email\":\"a@a.com\",\"password\":\"secret123\"}" } } },
+    { "name": "Login", "request": { "method": "POST", "url": "{{baseUrl}}/auth/login", "header":[{"key":"Content-Type","value":"application/json"}], "body": { "mode":"raw", "raw":"{\"email\":\"a@a.com\",\"password\":\"secret123\"}" } } },
+    { "name": "Create Complaint", "request": { "method": "POST", "url": "{{baseUrl}}/complaints", "header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": { "mode":"raw", "raw":"{\"name\":\"Rahul\",\"email\":\"r@x.com\",\"title\":\"Water Leakage\",\"description\":\"Pipeline damaged near market area.\",\"category\":\"Water Supply\",\"location\":\"Ghaziabad\"}" } } },
+    { "name": "Get Complaints", "request": { "method":"GET", "url":"{{baseUrl}}/complaints" } },
+    { "name": "Search by Location", "request": { "method":"GET", "url":"{{baseUrl}}/complaints/search?location=Ghaziabad" } },
+    { "name": "Update Status", "request": { "method":"PUT", "url":"{{baseUrl}}/complaints/:id", "header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}], "body": {"mode":"raw","raw":"{\"status\":\"Resolved\"}"} } },
+    { "name": "AI Analyze", "request": { "method":"POST", "url":"{{baseUrl}}/ai/analyze", "header":[{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"title\":\"Power Outage\",\"description\":\"No electricity since morning\",\"category\":\"Electricity\",\"location\":\"Noida\"}"} } }
+  ]
+}
